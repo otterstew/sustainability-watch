@@ -264,6 +264,25 @@ a{color:var(--ember-text)}
 .cards-m{display:none}
 .cards-m .sw-item ul{list-style:none;padding-left:0}
 .note{margin-top:var(--space-12)}
+/* Wide screens: the briefing sits centred under the Earth and the sun (3 Dec 2026) */
+@media (min-width:900px){
+  .sw-hero{min-height:760px}
+  .sw-hero-copy{max-width:1120px;width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:330px}
+  .sw-display{max-width:21ch;font-size:clamp(44px,4.6vw,64px)}
+  .sw-lede{max-width:62ch;margin-inline:auto}
+  .glance{justify-content:center;gap:var(--space-4) var(--space-16)}
+  .glance button{align-items:center;text-align:center}
+  .herolinks{justify-content:center;flex-direction:column;gap:var(--space-4)}
+}
+/* Weekly email sign-up (3 Dec 2026) */
+.signup{margin-top:var(--space-12);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-6) var(--space-10);align-items:end}
+.signup h2{margin:0 0 var(--space-2);font:400 32px/1.15 var(--font-serif)}
+.signup p{margin:0;color:var(--ink-2);max-width:52ch}
+.signup form{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:end}
+.signup .sw-field{flex:1 1 260px}
+.signup .msg{flex-basis:100%;margin:0;font-size:15px;color:var(--ink)}
+.linkmsg{margin:0 0 var(--space-6)}
+@media (max-width:720px){.signup{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){
   .sw-bar .tabs{display:flex}
   .tab .long{display:none}.tab .short{display:inline}
@@ -310,12 +329,13 @@ a{color:var(--ember-text)}
     </div>
     <div class="herolinks">
       <a class="sw-btn sw-btn--primary" href="#list">This week's briefing</a>
-      <a class="elink" href="https://earth-live.app/" target="_blank" rel="noopener noreferrer"><i class="ph-light ph-globe-hemisphere-west" aria-hidden="true"></i>Open Earth Live, a live globe of earthquakes and disasters</a>
+      <a class="elink" href="https://earth-live.app/" target="_blank" rel="noopener noreferrer"><i class="ph-light ph-globe-hemisphere-west" aria-hidden="true"></i>Open Earth Live, a live view of Earth</a>
     </div>
   </div>
 </section>
 
 <main class="sw-wrap band" id="list">
+  <div id="linkmsg" role="status"></div>
   <section id="reg">
     <div class="sw-tabs" role="tablist" aria-label="Status">
       <button class="sw-tab" data-status="" role="tab" aria-selected="true">All</button>
@@ -355,6 +375,18 @@ a{color:var(--ember-text)}
     <div class="cards-m" id="c-cards"></div>
   </section>
 
+  <section class="sw-panel signup" id="signup" aria-labelledby="signup-h">
+    <div>
+      <h2 id="signup-h">Weekly email</h2>
+      <p>A short note on Mondays when the weekly review is ready, with one link back here. Work addresses only. You'll get a confirmation email first, and every email has a one-click unsubscribe.</p>
+    </div>
+    <form id="signup-form" novalidate>
+      <label class="sw-field">Work email<input class="sw-input" type="email" id="signup-email" autocomplete="email" required placeholder="name@company.com"></label>
+      <button class="sw-btn sw-btn--secondary" type="submit" id="signup-btn">Sign up</button>
+      <p class="msg" id="signup-msg" role="status"></p>
+    </form>
+  </section>
+
   <p class="note sw-fine">Summaries are AI-assisted from public sources and may contain errors. Always check the linked source before relying on an item. This is not legal advice.<br>Impact scores (1–5) are an editorial estimate of scale and strength of evidence, not a published rating.</p>
 </main>
 
@@ -391,11 +423,11 @@ a{color:var(--ember-text)}
     c.autoRotate = !still; c.autoRotateSpeed = 0.25;           /* one slow turn: the page's only motion */
     function fit() {
       var W = hero.clientWidth, H = hero.clientHeight, S = Math.max(W * 2.2, 1300);
-      var limb = H * (W < 600 ? 0.30 : 0.40);                    /* where the horizon crosses the hero */
+      var limb = W >= 900 ? 200 : H * (W < 600 ? 0.30 : 0.40);                    /* where the horizon crosses the hero */
       el.style.width = S + 'px'; el.style.height = S + 'px';
       el.style.left = (W - S) / 2 + 'px'; el.style.top = (limb - S * 0.969) + 'px';
       g.width(S).height(S).pointOfView({ lat: 58, lng: -10, altitude: 1.5 }, 0);
-      if (sun) { sun.style.left = (W * 0.62 - 170) + 'px'; sun.style.top = (limb - 150) + 'px'; }
+      if (sun) { sun.style.left = (W * (W >= 900 ? 0.5 : 0.62) - 170) + 'px'; sun.style.top = (limb - 150) + 'px'; }
       if (cv) stars(cv);
     }
     new ResizeObserver(fit).observe(hero); fit();
@@ -585,6 +617,33 @@ try { swEarth(document.querySelector(".sw-hero"), { texture: "earth-night.jpg" }
     if (el) { el.classList.add("is-target"); el.scrollIntoView({ block: "center" }); }
   };
   addEventListener("hashchange", showItem);
+
+  // Weekly email sign-up, and the confirm / unsubscribe links from those emails.
+  const ALERTS = "https://uftlxeahciewiitclkbu.functions.supabase.co/sw-alerts/";
+  const post = (route, body) => fetch(ALERTS + route, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then((r) => r.json()).catch(() => ({ ok: false, message: "Couldn't reach the sign-up service. Try again later." }));
+  $("#signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("#signup-email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#signup-email").setAttribute("aria-invalid", "true"); $("#signup-msg").textContent = "Enter your work email address, as name@company.com."; return; }
+    $("#signup-email").removeAttribute("aria-invalid");
+    const btn = $("#signup-btn"); btn.disabled = true; btn.setAttribute("aria-busy", "true");
+    const res = await post("subscribe", { email });
+    btn.disabled = false; btn.removeAttribute("aria-busy");
+    $("#signup-msg").textContent = res.message || "";
+    if (res.ok) $("#signup-email").value = "";
+  });
+  const linkAction = async () => {
+    const m = /^#(confirm|unsubscribe)-([0-9a-f-]{36})$/i.exec(location.hash);
+    if (!m) return;
+    const res = await post(m[1].toLowerCase(), { token: m[2] });
+    const box = $("#linkmsg");
+    box.innerHTML = `<div class="sw-notice ${res.ok ? "sw-notice--ok" : "sw-notice--fail"} linkmsg"><span></span></div>`;
+    box.querySelector("span").textContent = res.message || "";
+    history.replaceState(null, "", location.pathname);
+    document.getElementById("list").scrollIntoView({ block: "start" });
+  };
+  linkAction();
 
   const dots = (n) => `<span class="dots" title="Impact ${n} of 5">${"●".repeat(n)}<span class="off">${"●".repeat(5 - n)}</span></span>`;
   function carbonRows() {
