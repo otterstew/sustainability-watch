@@ -418,6 +418,10 @@ header .o-dateline{margin-bottom:var(--s2)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs .o-tab{font-size:var(--t-md); white-space:nowrap; min-height:44px}
 .tab .short{display:none}
+.sw-ext{margin-left:auto; display:inline-flex; align-items:center; gap:var(--s1); text-decoration:none; color:var(--ink-2)}
+.sw-ext i{font-size:1.05em}
+.sw-ext .short{display:none}
+.visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .tab .n{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); margin-left:var(--s1)}
 .blurb{margin:0 0 var(--s5)}
 .filters{display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; margin-bottom:var(--s6)}
@@ -486,7 +490,8 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
 @media (max-width:720px){
   .wrap{padding:var(--s5) var(--s4) var(--s8)}
   .sw-title{font-size:var(--t-2xl)}
-  .tab .long{display:none} .tab .short{display:inline}
+  .tab .long,.sw-ext .long{display:none} .tab .short,.sw-ext .short{display:inline}
+  .tabs.o-tabs{gap:var(--s4)}
   .grid{grid-template-columns:1fr}
   .tbl-wrap{display:none}
   .cards-m{display:grid; gap:var(--s3)}
@@ -506,6 +511,7 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
   <nav class="tabs o-tabs" role="tablist">
     <button class="tab o-tab" data-tab="reg" role="tab" aria-selected="true"><span class="long">Regulatory landscape</span><span class="short">Regulation</span><span class="n" id="n-reg"></span></button>
     <button class="tab o-tab" data-tab="carbon" role="tab" aria-selected="false"><span class="long">Carbon reduction pathways</span><span class="short">Carbon pathways</span><span class="n" id="n-carbon"></span></button>
+    <a class="o-tab sw-ext" href="https://earth-live.app/" target="_blank" rel="noopener" title="Earth Live opens in a new tab"><span class="long">Earth Live</span><span class="short">Earth</span><i class="ph-light ph-arrow-square-out" aria-hidden="true"></i><span class="visually-hidden"> (opens in a new tab)</span></a>
   </nav>
 
   <section id="reg">
