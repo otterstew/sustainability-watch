@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-hue="moss">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Sustainability Watch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Sust. Watch">
-<meta name="theme-color" content="#EDEBE7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#03050b">
 <!--
   Sustainability Watch - built 6 Oct 2026 for the company's
   sustainability manager. Holds no content: everything comes from the public GET of
@@ -23,536 +22,325 @@
   otterstew/sustainability-watch: run ~/Documents/Work/sustainability-watch-site/deploy.sh
   (copies this file in as index.html and pushes). The old
   openbrain.thewishingstream.com/sustainability.html is now only a redirect.
-  Look: Otter, Stewart's design language, in the moss hue (5 Nov 2026). otter.css
-  sits whole between the otter:start and otter:end markers; the app's own rules
-  follow it. Behaviour and ids are as before.
-  Added 5 Nov 2026 (ideas from eco-app gamification, kept professional): an "at a
-  glance" row that doubles as filters (new since last visit, priority, dates still
-  ahead, following), Follow / Email / Copy link on each item, links straight to one
-  item (#item-<id>), and a CSV of the filtered regulation list. Follows and the
-  last-visit date live in the viewer's own browser only (localStorage), no login.
+  Look: Orbit v1.0, the app's own design language (3 Dec 2026; was Otter moss).
+  Tokens (generated from the Design System's tokens.json) come first, then the
+  component CSS whole between sw-design:start and sw-design:end, then the app's rules.
+  The hero's Earth is globe.gl 2.46.2 with earth-night.jpg (NASA Black Marble,
+  public domain), which must sit beside this file.
+  Kept from 5 Nov 2026: the "at a glance" figures double as filters (new since last
+  visit, priority, dates still ahead, following), Follow / Email / Copy link on each
+  item, links straight to one item (#item-<id>), and a CSV of the filtered list.
+  Follows and the last-visit date live in the viewer's own browser only, no login.
 -->
 <style>
-/* otter:start v2.2 — Otter design language. Source: ~/.claude/skills/otter-design/otter.css
-   Paste this block whole into an app's <style>. Re-sync by replacing everything
-   between otter:start and otter:end. App-specific CSS goes after otter:end.
-   Also needed in <head>:
-   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-   App colour: <html lang="en-GB" data-hue="heather|sea|teal|moss|ochre|blossom">
-   Contrast (v2.2): ink, ink-2, ink-3 and accent-deep pass WCAG AA (4.5:1) for text on
-   ground, paper and stone in light and dark, as do ok-text, warn-text and fail-text;
-   accent-mark and the signals pass 3:1 for icons, rings and dots. ink-dim is decoration only (focus-mode fade, strike lines).  */
+/* Sustainability Watch — generated from tokens.json (Orbit v1.0) */
+:root,[data-theme="light"]{color-scheme:light;--night:#03050b;--night-raised:#0b1020;--starlight:#f3f4f7;--starlight-2:#b9bfcc;--atmosphere:#6fa8ff;--sunrise:#ffd9a0;--ember:#ff5a1f;--ember-ink:#14080a;--ember-text:#b83c0a;--surface-000:#f6f7f9;--surface-100:#ffffff;--surface-200:#eceef2;--ink:#0d1017;--ink-2:#454b57;--ink-3:#646b78;--line:#d5d9df;--line-strong:#878d99;--focus:#b83c0a;--ok:#167a4a;--warn:#8a5a00;--fail:#b42318;--shadow-pop:0 1px 2px rgba(13,16,23,.10), 0 12px 32px rgba(13,16,23,.14)}
+[data-theme="dark"]{color-scheme:dark;--night:#03050b;--night-raised:#0b1020;--starlight:#f3f4f7;--starlight-2:#b9bfcc;--atmosphere:#6fa8ff;--sunrise:#ffd9a0;--ember:#ff5a1f;--ember-ink:#14080a;--ember-text:#ff7a45;--surface-000:#05070d;--surface-100:#0d111a;--surface-200:#161b26;--ink:#eef0f4;--ink-2:#a8aebb;--ink-3:#868d9b;--line:#232833;--line-strong:#646b7a;--focus:#ff9a6b;--ok:#5fd39a;--warn:#f2c14e;--fail:#ff7b7b;--shadow-pop:0 1px 2px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--night:#03050b;--night-raised:#0b1020;--starlight:#f3f4f7;--starlight-2:#b9bfcc;--atmosphere:#6fa8ff;--sunrise:#ffd9a0;--ember:#ff5a1f;--ember-ink:#14080a;--ember-text:#ff7a45;--surface-000:#05070d;--surface-100:#0d111a;--surface-200:#161b26;--ink:#eef0f4;--ink-2:#a8aebb;--ink-3:#868d9b;--line:#232833;--line-strong:#646b7a;--focus:#ff9a6b;--ok:#5fd39a;--warn:#f2c14e;--fail:#ff7b7b;--shadow-pop:0 1px 2px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.6)}}
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-sm:4px;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;--duration-quick:140ms;--duration-calm:260ms;--font-serif:"EB Garamond", Garamond, Georgia, serif;--font-sans:Jost, "Futura PT", Futura, "Century Gothic", system-ui, sans-serif}
 
-/* ── Typewriter faces: iA Writer Quattro (words) and Mono (numbers). SIL OFL, pinned. ── */
-@font-face{font-family:"iA Quattro";font-weight:400;font-style:normal;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/iaolo/iA-Fonts@c6588670c71e9ac628acc27b72cde4bf12726b7f/iA%20Writer%20Quattro/Webfonts/iAWriterQuattroS-Regular.woff2") format("woff2")}
-@font-face{font-family:"iA Quattro";font-weight:400;font-style:italic;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/iaolo/iA-Fonts@c6588670c71e9ac628acc27b72cde4bf12726b7f/iA%20Writer%20Quattro/Webfonts/iAWriterQuattroS-Italic.woff2") format("woff2")}
-@font-face{font-family:"iA Quattro";font-weight:700;font-style:normal;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/iaolo/iA-Fonts@c6588670c71e9ac628acc27b72cde4bf12726b7f/iA%20Writer%20Quattro/Webfonts/iAWriterQuattroS-Bold.woff2") format("woff2")}
-@font-face{font-family:"iA Quattro";font-weight:700;font-style:italic;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/iaolo/iA-Fonts@c6588670c71e9ac628acc27b72cde4bf12726b7f/iA%20Writer%20Quattro/Webfonts/iAWriterQuattroS-BoldItalic.woff2") format("woff2")}
-@font-face{font-family:"iA Mono";font-weight:400;font-style:normal;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/iaolo/iA-Fonts@c6588670c71e9ac628acc27b72cde4bf12726b7f/iA%20Writer%20Mono/Webfonts/iAWriterMonoS-Regular.woff2") format("woff2")}
-@font-face{font-family:"iA Mono";font-weight:700;font-style:normal;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/iaolo/iA-Fonts@c6588670c71e9ac628acc27b72cde4bf12726b7f/iA%20Writer%20Mono/Webfonts/iAWriterMonoS-Bold.woff2") format("woff2")}
+/* sw-design:start v1.0 — Sustainability Watch · Orbit
+   Plain CSS on the tokens in tokens.css (light = Day, first; [data-theme="dark"] = Night).
+   Fonts: EB Garamond 400/500 + italic, Jost 400/500 from Google Fonts.
+   Every class starts sw-. App CSS goes after the end marker; never raw hex or px there. */
 
-:root{
-  /* ── Earthy hues: one per app, used as a light touch ── */
-  --heather:#7A5C8E; --sea:#3E6E8E; --teal:#3F7A7B; --moss:#5E7A4A; --ochre:#A8741C; --blossom:#B0566F;
+.sw-page{margin:0;background:var(--surface-000);color:var(--ink);font:400 16px/1.55 var(--font-sans);-webkit-font-smoothing:antialiased}
+.sw-page *{box-sizing:border-box;min-width:0}
+.sw-wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--space-10)}
+@media (max-width:600px){.sw-wrap{padding-inline:var(--space-4)}}
 
-  /* ── Signals (same in every app) ── */
-  --ok:#5E7A4A; --warn:#A8741C; --fail:#A8473A;
+/* ---------- App bar (on night, both themes) ---------- */
+.sw-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-8);padding:var(--space-5) var(--space-10);background:transparent;color:var(--starlight);position:relative;z-index:3}
+.sw-mark{margin:0;font:500 22px/1 var(--font-sans);letter-spacing:.32em;text-transform:uppercase;color:var(--starlight);text-decoration:none}
+.sw-nav{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-6)}
+.sw-nav a{color:var(--starlight);text-decoration:none;font:500 13px/1.2 var(--font-sans);letter-spacing:.16em;text-transform:uppercase;padding:var(--space-3) 0;min-height:44px;display:inline-flex;align-items:center;box-shadow:inset 0 -2px transparent;transition:box-shadow var(--duration-quick)}
+.sw-nav a:hover{box-shadow:inset 0 -2px var(--starlight-2)}
+.sw-nav a[aria-current]{box-shadow:inset 0 -2px var(--ember)}
+.sw-nav a:focus-visible,.sw-menu-btn:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:var(--radius-sm)}
+.sw-menu-btn{display:none;min-width:44px;min-height:44px;border:1px solid var(--starlight-2);border-radius:var(--radius-pill);background:none;color:var(--starlight);font:500 13px var(--font-sans);letter-spacing:.16em;text-transform:uppercase;padding:0 var(--space-4);cursor:pointer}
+@media (max-width:600px){.sw-bar{padding:var(--space-4)}.sw-mark{font-size:17px;letter-spacing:.26em}.sw-bar .sw-nav{display:none}.sw-menu-btn{display:inline-flex;align-items:center}}
 
-  /* ── Type: typewriter for words, a quiet serif for feeling, mono for figures ── */
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --type:"iA Quattro",ui-monospace,"SF Mono",Menlo,monospace;
-  --mono:"iA Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --t-xs:.75rem; --t-sm:.8125rem; --t-md:1rem; --t-lg:1.0625rem;
-  --t-xl:1.625rem; --t-2xl:2.25rem; --t-3xl:3rem; --t-4xl:4.5rem;
+/* ---------- Hero: night, Earth horizon, sun, copy ---------- */
+.sw-hero{position:relative;overflow:hidden;background:var(--night);color:var(--starlight);min-height:640px;display:flex;flex-direction:column}
+.sw-stars,.sw-earth,.sw-sun{position:absolute;pointer-events:none}
+.sw-stars{inset:0;width:100%;height:100%;z-index:0}
+.sw-earth{z-index:1}               /* sized and placed by sw-earth.js */
+.sw-sun{z-index:1;width:340px;height:340px;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(circle,#fff8e8 0,var(--sunrise) 7%,rgba(255,170,90,.35) 22%,rgba(255,140,60,0) 60%)}
+.sw-hero-copy{position:relative;z-index:2;margin-top:auto;padding:0 var(--space-10) var(--space-10);max-width:680px}
+.sw-display{margin:0 0 var(--space-4);font:400 clamp(36px,5.4vw,54px)/1.06 var(--font-serif);text-wrap:balance;color:var(--starlight)}
+.sw-lede{margin:0 0 var(--space-6);font:400 19px/1.45 var(--font-serif);color:var(--starlight-2);max-width:52ch}
+@media (max-width:600px){.sw-hero{min-height:680px}.sw-hero-copy{padding:0 var(--space-4) var(--space-8)}.sw-lede{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.sw-sun{opacity:.8}}
 
-  /* ── Space (4px steps) and shape ── */
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
-  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:18px;
-  --ease:cubic-bezier(.2,.7,.3,1);
+/* ---------- Stats ---------- */
+.sw-stats{display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-10);margin:0;padding:0;list-style:none}
+.sw-stats b{display:block;font:400 40px/1 var(--font-serif);font-variant-numeric:tabular-nums}
+.sw-stats span{font:400 14px/1.4 var(--font-sans);color:var(--starlight-2)}
+.sw-stats--page span{color:var(--ink-2)}
+@media (max-width:600px){.sw-stats{gap:var(--space-4) var(--space-6)}}
 
-  --accent:var(--heather);
-}
-[data-hue="heather"]{--accent:var(--heather)}
-[data-hue="sea"]    {--accent:var(--sea)}
-[data-hue="teal"]   {--accent:var(--teal)}
-[data-hue="moss"]   {--accent:var(--moss)}
-[data-hue="ochre"]  {--accent:var(--ochre)}
-[data-hue="blossom"]{--accent:var(--blossom)}
+/* ---------- Buttons ---------- */
+.sw-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-6);border-radius:var(--radius-pill);border:1px solid transparent;
+  font:500 15px/1 var(--font-sans);text-decoration:none;cursor:pointer;transition:background var(--duration-quick),color var(--duration-quick),border-color var(--duration-quick)}
+.sw-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sw-btn--primary{background:var(--ember);color:var(--ember-ink);font:500 13px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}
+.sw-btn--primary:hover{background:#ff6d38}
+.sw-btn--primary:active{background:#e84d14}
+.sw-btn--secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.sw-btn--secondary:hover{background:var(--surface-200)}
+.sw-btn--quiet{background:transparent;color:var(--ink);padding-inline:var(--space-3);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.sw-btn--quiet:hover{text-decoration-color:var(--ink)}
+.sw-btn[disabled],.sw-btn[aria-disabled=true]{background:var(--surface-200);color:var(--ink-3);border-color:transparent;cursor:not-allowed}
+.sw-btn[aria-busy=true]{cursor:progress}
+.sw-btn[aria-busy=true]::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sw-spin .8s linear infinite}
+@keyframes sw-spin{to{transform:rotate(1turn)}}
 
-/* ── Light: Kim Klassen's greige and charcoal. Roles live on every [data-hue] too. ── */
-:root,[data-hue]{
-  --ground:#EDEBE7;   /* the page */
-  --paper:#F6F5F2;    /* the note, rows, panels */
-  --stone:#E1DFD8;    /* fields, chips, tracks */
-  --stone-2:#CAC4BE;  /* rules, faded marks */
-  --taupe:#6F6258;    /* the ticker */
-  --ink:#3D3D39; --ink-2:#4F4E48; --ink-3:#63615B; --ink-dim:#B9B6AE;
-  --on-ink:#F6F5F2;
-  --accent-tint:color-mix(in oklab,var(--accent),var(--paper) 86%);
-  --accent-deep:color-mix(in oklab,var(--accent),black 18%);  /* accent for text */
-  --accent-mark:var(--accent);  /* accent for icons, rings, underlines, fills under icons */
-  --ok-tint:color-mix(in oklab,var(--ok),var(--paper) 84%);
-  --warn-tint:color-mix(in oklab,var(--warn),var(--paper) 84%);
-  --fail-tint:color-mix(in oklab,var(--fail),var(--paper) 86%);
-  --ok-text:color-mix(in oklab,var(--ok),black 24%); --warn-text:color-mix(in oklab,var(--warn),black 24%); --fail-text:color-mix(in oklab,var(--fail),black 24%);  /* signals as words */
-  color-scheme:light;
-}
-/* ── Dark: warm charcoal, not blue-black ── */
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]),:root:not([data-theme="light"]) [data-hue]{
-    --ground:#1C1B19; --paper:#252421; --stone:#302E2B; --stone-2:#4A4743; --taupe:#5E544D;
-    --ink:#E8E5DF; --ink-2:#B3AFA7; --ink-3:#9A9790; --ink-dim:#5C5954; --on-ink:#1C1B19;
-    --accent-tint:color-mix(in oklab,var(--accent),var(--paper) 72%);
-    --accent-deep:color-mix(in oklab,var(--accent),white 38%); --accent-mark:var(--accent-deep);
-    --ok:#849A75; --warn:#BE965E; --fail:#C17569;
-    --ok-tint:color-mix(in oklab,var(--ok),var(--paper) 70%);
-    --warn-tint:color-mix(in oklab,var(--warn),var(--paper) 70%);
-    --fail-tint:color-mix(in oklab,var(--fail),var(--paper) 70%);
-    --ok-text:color-mix(in oklab,var(--ok),white 35%); --warn-text:color-mix(in oklab,var(--warn),white 35%); --fail-text:color-mix(in oklab,var(--fail),white 35%);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"],:root[data-theme="dark"] [data-hue]{
-  --ground:#1C1B19; --paper:#252421; --stone:#302E2B; --stone-2:#4A4743; --taupe:#5E544D;
-  --ink:#E8E5DF; --ink-2:#B3AFA7; --ink-3:#9A9790; --ink-dim:#5C5954; --on-ink:#1C1B19;
-  --accent-tint:color-mix(in oklab,var(--accent),var(--paper) 72%);
-  --accent-deep:color-mix(in oklab,var(--accent),white 38%); --accent-mark:var(--accent-deep);
-    --ok:#849A75; --warn:#BE965E; --fail:#C17569;
-  --ok-tint:color-mix(in oklab,var(--ok),var(--paper) 70%);
-  --warn-tint:color-mix(in oklab,var(--warn),var(--paper) 70%);
-  --fail-tint:color-mix(in oklab,var(--fail),var(--paper) 70%);
-    --ok-text:color-mix(in oklab,var(--ok),white 35%); --warn-text:color-mix(in oklab,var(--warn),white 35%); --fail-text:color-mix(in oklab,var(--fail),white 35%);
-  color-scheme:dark;
-}
+/* ---------- Tabs (status) ---------- */
+.sw-tabs{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0 0 var(--space-6);padding:0}
+.sw-tab{min-height:44px;padding:0 var(--space-4);border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:none;color:var(--ink);font:500 15px var(--font-sans);cursor:pointer}
+.sw-tab:hover{background:var(--surface-200)}
+.sw-tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--surface-000)}
+.sw-tab:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sw-tab[disabled]{color:var(--ink-3);border-color:var(--line);cursor:not-allowed}
 
-/* ── Base ── */
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--type);
-  font-size:var(--t-md); line-height:1.65; -webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--serif); font-weight:500; line-height:1.1; letter-spacing:-.01em; margin:0 0 var(--s3); color:var(--ink)}
-h1{font-size:var(--t-3xl)} h2{font-size:var(--t-2xl)} h3{font-size:var(--t-xl)} h4{font-size:1.3rem}
-h1 em,h2 em,h3 em,h4 em{font-style:italic; font-weight:400}
-p{margin:0 0 var(--s4)}
-a{color:var(--accent-deep); text-decoration-thickness:1px; text-underline-offset:3px}
-a:hover{color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent-mark); outline-offset:2px; border-radius:var(--r-xs)}
-::selection{background:var(--accent-tint); color:var(--ink)}
-code,kbd,pre,.o-mono{font-family:var(--mono); font-size:.92em}
-.o-num{font-family:var(--mono); font-variant-numeric:tabular-nums}
-hr,.o-rule{border:0; height:1px; background:var(--stone-2); margin:var(--s7) 0}
+/* ---------- Filters: field, search, select, toggle, chip ---------- */
+.sw-filters{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:end;margin:0 0 var(--space-6)}
+.sw-field{display:grid;gap:var(--space-1);font:500 15px/1.3 var(--font-sans);color:var(--ink)}
+.sw-field small{font:400 14px/1.4 var(--font-sans);color:var(--ink-2)}
+.sw-input,.sw-select{min-height:44px;padding:0 var(--space-4);border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface-100);color:var(--ink);font:400 16px var(--font-sans)}
+.sw-select{appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(-45deg,transparent 50%,var(--ink-2) 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.sw-input::placeholder{color:var(--ink-3)}
+.sw-input:hover,.sw-select:hover{border-color:var(--ink-2)}
+.sw-input:focus-visible,.sw-select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sw-input[aria-invalid=true]{border-color:var(--fail)}
+.sw-input:disabled,.sw-select:disabled{background:var(--surface-200);color:var(--ink-3);cursor:not-allowed}
+.sw-toggle{display:inline-flex;align-items:center;gap:var(--space-3);min-height:44px;font:500 15px var(--font-sans);color:var(--ink);cursor:pointer}
+.sw-toggle input{appearance:none;width:44px;height:26px;margin:0;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface-100);position:relative;cursor:pointer;transition:background var(--duration-quick)}
+.sw-toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ink-2);transition:transform var(--duration-quick)}
+.sw-toggle input:checked{background:var(--ember);border-color:var(--ember)}
+.sw-toggle input:checked::after{transform:translateX(18px);background:var(--ember-ink)}
+.sw-toggle input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sw-toggle input:disabled{opacity:.5;cursor:not-allowed}
+.sw-chip{display:inline-flex;align-items:center;min-height:36px;padding:0 var(--space-3);border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:none;color:var(--ink);font:400 14px var(--font-sans);cursor:pointer}
+.sw-chip[aria-pressed=true]{background:var(--surface-200);border-color:var(--ink);font-weight:500}
+.sw-chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* chips are 36px tall but sit in a 44px row: keep the row gap at space-2 */
 
-/* ── Display: the serif at size. One per screen. ── */
-.o-display{font-family:var(--serif); font-weight:500; font-size:clamp(2.5rem,7vw,var(--t-4xl)); line-height:1.02; letter-spacing:-.015em}
-.o-display em{font-style:italic; font-weight:400}
-.o-wordmark{font-family:var(--serif); font-weight:600; font-size:var(--t-xl); line-height:1; letter-spacing:-.01em; color:var(--ink); text-decoration:none}
+/* ---------- Item (list row) ---------- */
+.sw-items{margin:0;padding:0;list-style:none}
+.sw-item{padding:var(--space-5) 0;border-top:1px solid var(--line)}
+.sw-item:last-child{border-bottom:1px solid var(--line)}
+.sw-item h3{margin:var(--space-2) 0 var(--space-2);font:500 24px/1.18 var(--font-serif);text-wrap:balance}
+.sw-item h3 a{color:inherit;text-decoration:none}
+.sw-item h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sw-item h3 a:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--radius-sm)}
+.sw-item p{margin:0 0 var(--space-3);color:var(--ink-2);max-width:68ch}
+.sw-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-4);font:400 14px/1.4 var(--font-sans);color:var(--ink-2)}
+.sw-when{font-weight:500;color:var(--ink);white-space:nowrap}
+.sw-status{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:500;color:var(--ink)}
+.sw-status::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--ember-text)}
+.sw-status--in-force::before{background:var(--ember-text)}
+.sw-status--case::before{border-radius:2px;border-color:var(--ink);background:var(--ink)}
+.sw-prio{display:inline-flex;align-items:center;gap:var(--space-1);font-weight:500;color:var(--ember-text)}
+.sw-prio::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--ember-text)}
+.sw-item--new h3::after{content:" New";font:500 12px/1 var(--font-sans);letter-spacing:.04em;color:var(--ember-text);vertical-align:middle;margin-left:var(--space-2)}
 
-/* ── The one place spaced capitals are allowed: a single date-and-place line per screen ── */
-.o-dateline{font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-bottom:var(--s4)}
-.o-ticker{display:flex; gap:var(--s6); overflow:hidden; white-space:nowrap; padding:9px var(--s5);
-  background:var(--taupe); color:#F6F5F2; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase}
-.o-ticker > :nth-child(n+3){opacity:.9}
-@media (max-width:640px){.o-ticker > :nth-child(n+2){display:none}}
+/* ---------- Panel ---------- */
+.sw-panel{background:var(--surface-100);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6)}
+.sw-panel h2{margin:0 0 var(--space-3);font:400 32px/1.15 var(--font-serif)}
+.sw-panel--night{background:var(--night-raised);border-color:transparent;color:var(--starlight)}
+.sw-panel--night p{color:var(--starlight-2)}
 
-/* ── Labels and small print: sentence case ── */
-.o-label{display:block; font-size:var(--t-sm); font-weight:700; color:var(--ink-2); margin-bottom:var(--s2)}
-.o-meta{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3)}
-.o-lede{font-size:var(--t-lg); color:var(--ink-2); max-width:62ch}
+/* ---------- Notice ---------- */
+.sw-notice{display:grid;grid-template-columns:auto 1fr;gap:var(--space-3);align-items:start;padding:var(--space-4);border-radius:var(--radius-md);background:var(--surface-100);border:1px solid var(--line);font:400 15px/1.5 var(--font-sans);color:var(--ink)}
+.sw-notice::before{content:"";width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--ink-2)}
+.sw-notice--ok::before{background:var(--ok)}
+.sw-notice--warn::before{background:var(--warn);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sw-notice--fail::before{background:var(--fail);border-radius:2px}
+.sw-notice strong{font-weight:500}
+.sw-fine{font:400 13px/1.5 var(--font-sans);color:var(--ink-2);max-width:80ch}
 
-/* ── Text that types itself: add .o-typing; the cursor is the app's colour ── */
-.o-typing::after,.o-cursor{content:""; display:inline-block; width:2px; height:1.1em; background:var(--accent-mark); margin-left:2px; vertical-align:-3px; animation:o-blink 1s steps(1) infinite}
-@keyframes o-blink{50%{opacity:0}}
+/* ---------- Dialog and sheet ---------- */
+.sw-dialog{border:0;padding:0;border-radius:var(--radius-lg);background:var(--surface-100);color:var(--ink);box-shadow:var(--shadow-pop);width:min(560px,calc(100% - 32px))}
+.sw-dialog::backdrop{background:rgba(3,5,11,.6)}
+.sw-dialog-body{padding:var(--space-6)}
+.sw-dialog h2{margin:0 0 var(--space-3);font:500 24px/1.18 var(--font-serif)}
+.sw-dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-2);padding:0 var(--space-6) var(--space-6)}
+@media (max-width:600px){.sw-dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:var(--radius-lg) var(--radius-lg) 0 0}}
 
-/* ── App bar: quiet, on the ground. Serif wordmark, text links, accent underline. ── */
-.o-bar{display:flex; align-items:baseline; gap:var(--s5); padding:var(--s4) var(--s5); min-height:60px}
-.o-bar__spacer{flex:1}
-.o-bar a,.o-bar__link{font:inherit; font-size:var(--t-sm); color:var(--ink-2); text-decoration:none; background:none; border:0; padding:var(--s1) 0; cursor:pointer}
-.o-bar a:hover,.o-bar__link:hover{color:var(--ink)}
-.o-bar .is-current,.o-bar [aria-current]{color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent-mark); text-decoration-thickness:2px; text-underline-offset:7px}
+/* ---------- Phone navigation (sheet on night) ---------- */
+.sw-phonenav{background:var(--night-raised);color:var(--starlight);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:var(--space-4) var(--space-4) var(--space-8);box-shadow:var(--shadow-pop)}
+.sw-phonenav .sw-nav{flex-direction:column;gap:0}
+.sw-phonenav .sw-nav a{min-height:56px;font-size:14px;border-bottom:1px solid rgba(185,191,204,.18)}
+.sw-phonenav-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2)}
 
-/* ── Page ── */
-.o-page{max-width:1080px; margin:0 auto; padding:var(--s6) var(--s5) var(--s8)}
-.o-page--read{max-width:720px}
-@media (max-width:640px){.o-page{padding:var(--s5) var(--s4) var(--s8)} .o-bar{padding:var(--s3) var(--s4); gap:var(--s4)}}
+/* ---------- Toast ---------- */
+.sw-toast{display:inline-flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--night-raised);color:var(--starlight);font:400 15px var(--font-sans);box-shadow:var(--shadow-pop)}
+.sw-toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.sw-toast--fail::before{background:var(--fail)}
+.sw-toast button{background:none;border:0;color:var(--starlight);font:500 15px var(--font-sans);text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
 
-/* ── Buttons: quiet. Charcoal for the one thing to do, a line for the other, text for the rest. ── */
-.o-btn{display:inline-flex; align-items:center; justify-content:center; gap:var(--s2); min-height:44px; padding:0 var(--s5);
-  border:0; border-radius:var(--r-sm); background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink-3);
-  font:inherit; font-size:.9375rem; line-height:1; cursor:pointer; text-decoration:none; transition:background .15s,color .15s,box-shadow .15s}
-.o-btn:hover{box-shadow:inset 0 0 0 1px var(--ink); color:var(--ink)}
-.o-btn--primary{background:var(--ink); color:var(--on-ink); box-shadow:none}
-.o-btn--primary:hover{background:color-mix(in oklab,var(--ink),var(--accent) 22%); color:var(--on-ink); box-shadow:none}
-.o-btn--danger{background:var(--fail); color:var(--on-ink); box-shadow:none}
-.o-btn--danger:hover{background:color-mix(in oklab,var(--fail),var(--ink) 12%); color:var(--on-ink); box-shadow:none}
-.o-btn--quiet{box-shadow:none; color:var(--accent-deep); padding:0 var(--s1); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px}
-.o-btn--quiet:hover{box-shadow:none; color:var(--ink)}
-.o-btn--sm{min-height:34px; padding:0 var(--s4); font-size:var(--t-sm)}
-.o-btn--block{width:100%}
-/* Off but still readable: stone fill, grey words, no fade (v2.2). After the variants so it wins on hover too. */
-.o-btn:disabled,.o-btn[aria-disabled="true"],.o-btn:disabled:hover,.o-btn[aria-disabled="true"]:hover{background:var(--stone); color:var(--ink-3); box-shadow:none; text-decoration:none; cursor:not-allowed}
+/* ---------- Table ---------- */
+.sw-table-wrap{overflow-x:auto}
+.sw-table{width:100%;border-collapse:collapse;font:400 15px/1.45 var(--font-sans)}
+.sw-table th{text-align:left;font-weight:500;color:var(--ink-2);padding:var(--space-3) var(--space-4) var(--space-3) 0;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.sw-table td{padding:var(--space-3) var(--space-4) var(--space-3) 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sw-table td.num,.sw-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw-table tbody tr:hover{background:var(--surface-200)}
 
-/* ── Fields: a stone fill; paper and an accent ring when typing ── */
-.o-field{display:block; width:100%; min-height:46px; padding:var(--s3) var(--s4); border:0; border-radius:var(--r-md);
-  background:var(--stone); color:var(--ink); font:inherit; box-shadow:inset 0 0 0 1.5px transparent; transition:background .15s,box-shadow .15s}
-.o-field::placeholder{color:var(--ink-3)}
-.o-field:focus{outline:none; background:var(--paper); box-shadow:inset 0 0 0 1.5px var(--accent-mark)}
-textarea.o-field{min-height:140px; resize:vertical; line-height:1.6}
+/* ---------- Empty and loading ---------- */
+.sw-empty{padding:var(--space-12) var(--space-4);text-align:center;color:var(--ink-2)}
+.sw-empty h3{margin:0 0 var(--space-2);font:400 24px/1.2 var(--font-serif);color:var(--ink)}
+.sw-empty p{margin:0 auto var(--space-4);max-width:44ch}
+.sw-skel{display:block;border-radius:var(--radius-sm);background:var(--surface-200);height:14px;margin:var(--space-2) 0;animation:sw-pulse 1.6s ease-in-out infinite}
+.sw-skel--title{height:24px;width:70%}
+.sw-skel--short{width:30%}
+@keyframes sw-pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sw-skel,.sw-btn[aria-busy=true]::before{animation:none}}
 
-/* ── Chips ── */
-.o-chip{display:inline-flex; align-items:center; gap:var(--s1); padding:2px var(--s2); border:0; border-radius:var(--r-xs);
-  background:var(--stone); color:var(--ink-2); font:inherit; font-size:var(--t-sm); line-height:1.5}
-button.o-chip{cursor:pointer}
-.o-chip[aria-pressed="true"],.o-chip.is-on{background:var(--accent-tint); color:var(--accent-deep)}
-.o-chip--ok{background:var(--ok-tint); color:var(--ink)} .o-chip--warn{background:var(--warn-tint); color:var(--ink)} .o-chip--fail{background:var(--fail-tint); color:var(--ink)}
+/* sw-design:end */
 
-/* ── Panels: paper on the ground. No borders, no shadows. ── */
-.o-panel{background:var(--paper); border-radius:var(--r-lg); padding:var(--s5)}
-.o-panel--tint{background:var(--accent-tint)}
 
-/* ── Stones: rows of paper with the ground showing between ── */
-.o-stones{display:flex; flex-direction:column; gap:3px; margin:0; padding:0; list-style:none}
-.o-stone{display:flex; align-items:center; gap:var(--s4); padding:var(--s4) var(--s5); background:var(--paper); border-radius:var(--r-xs); color:inherit; text-decoration:none}
-.o-stones > .o-stone:first-child{border-top-left-radius:var(--r-md); border-top-right-radius:var(--r-md)}
-.o-stones > .o-stone:last-child{border-bottom-left-radius:var(--r-md); border-bottom-right-radius:var(--r-md)}
-a.o-stone:hover,button.o-stone:hover{background:var(--accent-tint)}
-button.o-stone{width:100%; border:0; font:inherit; text-align:left; cursor:pointer}
-.o-stone__main{flex:1; min-width:0}
-.o-stone__title{display:block; font-family:var(--serif); font-size:1.25rem; font-weight:500; line-height:1.25}
-.o-stone__sub{display:block; font-size:var(--t-sm); color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-
-/* ── Cards: soft pastel tiles (Craft). Tint with data-tint, default paper. ── */
-.o-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:var(--s3)}
-.o-card{display:flex; flex-direction:column; gap:var(--s2); min-height:150px; padding:var(--s4); border-radius:var(--r-md);
-  background:var(--paper); color:inherit; text-decoration:none; --tint:var(--paper)}
-.o-card[data-tint]{background:color-mix(in oklab,var(--tint),var(--paper) 85%)}
-.o-card[data-tint="heather"]{--tint:var(--heather)} .o-card[data-tint="sea"]{--tint:var(--sea)} .o-card[data-tint="teal"]{--tint:var(--teal)}
-.o-card[data-tint="moss"]{--tint:var(--moss)} .o-card[data-tint="ochre"]{--tint:var(--ochre)} .o-card[data-tint="blossom"]{--tint:var(--blossom)}
-.o-card__title{margin:0; font-family:var(--serif); font-size:1.25rem; font-weight:500; line-height:1.15}
-.o-card__text{margin:0; font-size:var(--t-sm); color:var(--ink-2); line-height:1.5; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden}
-.o-card .o-meta{margin-top:auto}
-a.o-card:hover{filter:brightness(.98)}
-
-/* ── Tabs: words with an accent underline ── */
-.o-tabs{display:flex; gap:var(--s5); border-bottom:1px solid var(--stone-2)}
-.o-tab{border:0; background:none; font:inherit; font-size:var(--t-sm); color:var(--ink-2); padding:var(--s2) 0; margin-bottom:-1px; cursor:pointer; border-bottom:2px solid transparent}
-.o-tab:hover{color:var(--ink)}
-.o-tab[aria-selected="true"],.o-tab.is-current{color:var(--ink); border-bottom-color:var(--accent-mark)}
-
-/* ── Stats ── */
-.o-stat{display:flex; flex-direction:column; gap:var(--s1)}
-.o-stat__n{font-family:var(--mono); font-weight:700; font-size:var(--t-3xl); line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
-.o-stat__l{font-size:var(--t-sm); color:var(--ink-2)}
-
-/* ── One big figure (the flip clock) ── */
-.o-figure{display:flex; gap:var(--s3); justify-content:center; align-items:stretch; padding:var(--s5); border-radius:var(--r-lg); background:#141413; color:#D9D7D2; min-height:280px}
-.o-tile{position:relative; flex:1; max-width:240px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-md); background:#232321;
-  font-family:var(--mono); font-weight:700; font-size:clamp(5rem,13vw,9.5rem); line-height:1; letter-spacing:-.05em; font-variant-numeric:tabular-nums}
-.o-tile::after{content:""; position:absolute; left:0; right:0; top:50%; height:2px; background:#141413}
-.o-tile__label{position:absolute; left:14px; bottom:12px; font-size:var(--t-sm); letter-spacing:.1em; color:#8E8C86}
-.o-tile--words{font-family:var(--serif); font-weight:400; font-size:clamp(2.2rem,5vw,3.5rem); letter-spacing:0; line-height:1.15; text-align:center; padding:var(--s5); max-width:380px; flex:1.5}
-.o-tile--words::after{display:none}
-
-/* ── Status dot ── */
-.o-dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--ink-3); flex:none}
-.o-dot--ok{background:var(--ok)} .o-dot--warn{background:var(--warn)} .o-dot--fail{background:var(--fail)}
-
-/* ── Notice: a tinted block, serif first line. No coloured left edge. ── */
-.o-notice{background:var(--stone); border-radius:var(--r-md); padding:var(--s4) var(--s5)}
-.o-notice > strong:first-child{display:block; font-family:var(--serif); font-size:1.25rem; font-weight:600; margin-bottom:var(--s1)}
-.o-notice--ok{background:var(--ok-tint)} .o-notice--warn{background:var(--warn-tint)} .o-notice--fail{background:var(--fail-tint)}
-
-/* ── Writing view: just the note. Options slide down from the top edge (desktop)
-      or on tap (phone: toggle .show-bar on .o-write). ── */
-.o-write{position:relative; min-height:100dvh; background:var(--paper); padding:var(--s8) 0 var(--s8)}
-.o-write__zone{position:absolute; inset:0 0 auto 0; height:44px; z-index:3}
-.o-write__bar{position:absolute; inset:0 0 auto 0; z-index:4; display:flex; align-items:center; gap:var(--s5); padding:var(--s3) var(--s5);
-  background:var(--paper); border-bottom:1px solid var(--stone); font-size:var(--t-sm); transform:translateY(-101%); transition:transform .25s var(--ease)}
-.o-write__zone:hover + .o-write__bar,.o-write__bar:hover,.o-write__bar:focus-within,.o-write.show-bar .o-write__bar{transform:none}
-.o-write__bar a,.o-write__bar button{color:var(--ink-2); text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; padding:var(--s1) 0}
-.o-write__bar a:hover,.o-write__bar button:hover{color:var(--accent-deep)}
-.o-write__bar .o-bar__spacer{flex:1}
-.o-write--fixed .o-write__zone,.o-write--fixed .o-write__bar{position:fixed}
-.o-note{max-width:660px; margin:0 auto; padding:0 var(--s6)}
-.o-note h1{font-size:clamp(2.2rem,5vw,2.9rem); margin-bottom:var(--s5)}
-.o-note h2{font-size:1.9rem; margin-top:var(--s6)} .o-note h3{font-size:1.6rem; margin-top:var(--s5)}
-.o-note p,.o-note li{font-size:1.0625rem; line-height:1.75}
-.o-note .is-dim{color:var(--ink-dim); transition:color .3s}
-.o-note blockquote{margin:0 0 var(--s4); padding-left:var(--s4); color:var(--ink-2); font-style:italic}
-.o-md{color:var(--stone-2); font-family:var(--type); font-style:normal; font-weight:400}
-.o-note h1 .o-md,.o-note h2 .o-md,.o-note h3 .o-md{font-size:1rem; vertical-align:.35em}
-@media (max-width:640px){.o-note{padding:0 var(--s5)} .o-write{padding-top:var(--s7)}}
-
-/* ── Picture mood (Trips, Wishing Stream tools; never Open Brain): a real photo or
-      silent looping video leads, darkening at the bottom so white words sit on it. ── */
-.o-picture{position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; min-height:70vh; overflow:hidden;
-  color:#fff; background:#2B2925 var(--img,none) center/cover no-repeat}
-.o-picture__media{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
-.o-picture::before{content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(to bottom,rgba(40,36,32,.18) 0%,rgba(40,36,32,0) 28%,rgba(40,36,32,.72) 100%)}
-.o-picture__top{position:absolute; inset:0 0 auto 0; display:flex; justify-content:space-between; align-items:baseline; padding:var(--s4) var(--s5)}
-.o-picture__top .o-wordmark{color:#fff}
-.o-picture__body{padding:0 var(--s6) var(--s5)}
-.o-picture__body h1,.o-picture__body h2,.o-picture__body h3{color:#fff}
-.o-picture__body p{opacity:.88; max-width:42ch}
-.o-picture__foot{display:flex; justify-content:space-between; align-items:center; gap:var(--s4); padding:var(--s3) var(--s6) var(--s4); border-top:1px solid rgba(255,255,255,.2); font-size:var(--t-sm)}
-.o-picture__icons{display:flex; gap:var(--s5)}
-.o-picture__icons svg{width:20px; height:20px; stroke:#fff; fill:none; stroke-width:1.5}
-.o-caption{font-size:var(--t-sm); opacity:.9}
-
-/* ── Gate (locked screen): calm, on the ground; serif wordmark, a typing line, field, one button ── */
-.o-gate{min-height:100dvh; display:flex; flex-direction:column; justify-content:center; padding:var(--s7) var(--s5)}
-.o-gate__inner{width:100%; max-width:440px; margin:0 auto}
-.o-gate .o-display{margin-bottom:var(--s2)}
-.o-gate .o-field{margin:var(--s5) 0 var(--s3)}
-
-/* ── Phone: primary action in a bottom bar ── */
-.o-actionbar{position:sticky; bottom:0; display:flex; gap:var(--s3); padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));
-  background:color-mix(in oklab,var(--ground),transparent 6%); backdrop-filter:blur(8px)}
-.o-actionbar .o-btn{flex:1}
-
-/* ══ v2.1 (Review 2, 4 Nov 2026): pieces for apps with several functions ══ */
-
-/* ── App frame with a rail: the functions down the left (all five planners).
-   .o-app > .o-rail + .o-main (+ .o-side for a timeline). On the phone the rail
-   hides and .o-tabbar (five items) sits at the bottom. ── */
-.o-app{display:grid; grid-template-columns:232px minmax(0,1fr); min-height:100vh}
-.o-app--split{grid-template-columns:232px minmax(0,1fr) 300px}
-.o-rail{background:var(--ground); padding:var(--s5) var(--s3); display:flex; flex-direction:column; gap:2px}
-.o-rail .o-wordmark{padding:0 var(--s3) var(--s4); font-size:1.5rem}
-.o-rail__group{font-size:var(--t-xs); color:var(--ink-3); padding:var(--s4) var(--s3) var(--s1)}
-.o-rail__item{display:flex; align-items:center; gap:var(--s3); padding:7px var(--s3); min-height:36px; border:0; border-radius:var(--r-sm);
-  background:none; font:inherit; font-size:var(--t-sm); color:var(--ink-2); text-decoration:none; text-align:left; cursor:pointer}
-.o-rail__item i{font-size:20px}
-.o-rail__item .o-num{margin-left:auto; font-size:var(--t-xs); color:var(--ink-3)}
-.o-rail__item:hover{background:var(--stone); color:var(--ink)}
-.o-rail__item.is-current,.o-rail__item[aria-current]{background:var(--paper); color:var(--ink)}
-.o-rail__item.is-current i,.o-rail__item[aria-current] i{color:var(--accent-mark)}
-.o-main{background:var(--paper); padding:var(--s6) var(--s6) var(--s7); min-width:0}
-.o-side{background:var(--ground); padding:var(--s5) var(--s4); min-width:0}
-.o-tabbar{display:none}
-@media (max-width:760px){
-  .o-app,.o-app--split{grid-template-columns:1fr}
-  .o-rail,.o-side--desk{display:none}
-  .o-main{padding:var(--s5) var(--s4) 96px}
-  .o-tabbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:20; justify-content:space-around;
-    background:var(--ground); padding:var(--s2) var(--s2) calc(var(--s3) + env(safe-area-inset-bottom))}
-  .o-tabbar a,.o-tabbar button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:56px; min-height:44px;
-    border:0; background:none; font:inherit; font-size:var(--t-xs); color:var(--ink-3); text-decoration:none; cursor:pointer}
-  .o-tabbar i{font-size:24px}
-  .o-tabbar .is-current,.o-tabbar [aria-current]{color:var(--ink)}
-  .o-tabbar .is-current i,.o-tabbar [aria-current] i{color:var(--accent-mark)}
-}
-
-/* ── Capture: one field for anything, with photo and mic buttons (Todoist's
-   Write · Attach · Speak). Add .is-listening while the mic is on. ── */
-.o-capture{display:flex; align-items:center; gap:var(--s2); background:var(--ground); border-radius:var(--r-md); padding:var(--s2) var(--s2) var(--s2) var(--s4); min-height:52px}
-.o-capture input,.o-capture textarea{flex:1; min-width:0; border:0; background:none; font:inherit; color:var(--ink); padding:var(--s2) 0; resize:none}
-.o-capture input:focus,.o-capture textarea:focus{outline:none}
-.o-capture:focus-within{box-shadow:inset 0 0 0 1.5px var(--accent-mark)}
-.o-capture__btn{display:grid; place-items:center; width:40px; height:40px; border:0; border-radius:var(--r-sm); background:none; color:var(--ink-2); cursor:pointer; font-size:22px}
-.o-capture__btn:hover{background:var(--stone); color:var(--ink)}
-.o-capture.is-listening{box-shadow:inset 0 0 0 1.5px var(--accent-mark)}
-.o-capture.is-listening .o-capture__mic{background:var(--accent-mark); color:var(--on-ink)}
-
-/* ── Task row: round tick, the words, quiet meta, a time in mono on the right (Sunsama). ── */
-.o-tasks{list-style:none; margin:0; padding:0}
-.o-task{display:flex; align-items:flex-start; gap:var(--s3); padding:var(--s3) 0; min-height:44px}
-.o-task + .o-task{box-shadow:0 -1px 0 var(--stone)}
-.o-task__tick{flex:none; width:20px; height:20px; margin-top:2px; border:0; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--ink-3);
-  background:none; color:transparent; display:grid; place-items:center; font-size:13px; cursor:pointer}
-.o-task__tick:hover{box-shadow:inset 0 0 0 1.5px var(--accent-mark)}
-.o-task.is-done .o-task__tick{background:var(--accent-mark); box-shadow:none; color:var(--on-ink)}
-.o-task__main{flex:1; min-width:0}
-.o-task__title{display:block}
-.o-task.is-done .o-task__title{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--ink-dim)}
-.o-task__meta{display:block; margin-top:2px; font-size:var(--t-xs); color:var(--ink-3)}
-.o-task__time{flex:none; padding-top:3px; font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3)}
-.o-task__time.is-due{color:var(--accent-deep)}
-
-/* ── Day timeline: hours down the side. Events from calendar feeds in stone; planned
-   blocks in a soft tint (data-tint); "now" in the accent. Position blocks with
-   top/height from (hour - first hour) × --hour. ── */
-.o-day{position:relative; --hour:52px}
-.o-day__hour{height:var(--hour); display:flex; gap:var(--s2); font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3)}
-.o-day__hour::after{content:""; flex:1; height:1px; margin-top:.6em; background:var(--stone)}
-.o-day__block{position:absolute; left:44px; right:0; padding:5px var(--s2); border-radius:var(--r-sm); overflow:hidden;
-  font-size:var(--t-xs); line-height:1.35; background:var(--stone); color:var(--ink); --tint:var(--stone)}
-.o-day__block b{display:block; font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.o-day__block small{display:block; font-size:inherit; color:var(--ink-2)}
-.o-day__block[data-tint]{background:color-mix(in oklab,var(--tint),var(--paper) 78%)}
-.o-day__block[data-tint="heather"]{--tint:var(--heather)} .o-day__block[data-tint="sea"]{--tint:var(--sea)} .o-day__block[data-tint="teal"]{--tint:var(--teal)}
-.o-day__block[data-tint="moss"]{--tint:var(--moss)} .o-day__block[data-tint="ochre"]{--tint:var(--ochre)} .o-day__block[data-tint="blossom"]{--tint:var(--blossom)}
-.o-day__now{position:absolute; left:36px; right:0; height:2px; background:var(--accent-mark)}
-.o-day__now::before{content:""; position:absolute; left:-4px; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--accent-mark)}
-
-/* ── Suggestion: a helper's proposal waiting for a yes. Nothing is filed until Stewart taps.
-   .o-suggest > __said (with .o-meta) + __to (icon + one <span> of words) + __acts; .is-filed after. ── */
-.o-suggest{background:var(--ground); border-radius:var(--r-md); padding:var(--s4)}
-.o-suggest + .o-suggest{margin-top:var(--s3)}
-.o-suggest__said{margin:0 0 var(--s3)}
-.o-suggest__said .o-meta{display:block; margin-bottom:var(--s1)}
-.o-suggest__to{display:flex; align-items:flex-start; gap:var(--s2); margin-bottom:var(--s3); font-size:var(--t-sm)}
-.o-suggest__to i{flex:none; margin-top:1px; font-size:18px; color:var(--accent-mark)}
-.o-suggest__to > span{flex:1; min-width:0}
-.o-suggest__acts{display:flex; flex-wrap:wrap; gap:var(--s2)}
-.o-suggest.is-filed{opacity:.55}
-.o-suggest.is-filed .o-suggest__acts{display:none}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important; animation:none!important}}
-/* otter:end */
-
-/* ── Sustainability Watch on Otter (5 Nov 2026) ── */
-body{background:var(--ground)}
-a{color:var(--accent-deep)}
-.wrap{max-width:1080px; margin:0 auto; padding:var(--s6) var(--s5) var(--s8)}
-header{display:flex; align-items:flex-start; gap:var(--s4); margin-bottom:var(--s5)}
-header .o-dateline{margin-bottom:var(--s2)}
-.sw-title{font-family:var(--serif); font-weight:500; font-size:var(--t-3xl); line-height:1.05; letter-spacing:-.01em; margin:0}
-.sw-title em{font-style:italic; font-weight:400}
-.theme{margin-left:auto; flex:none; width:44px; height:44px; display:inline-grid; place-items:center; border:0; background:none;
-  color:var(--ink-2); border-radius:var(--r-md); cursor:pointer; font-size:22px}
-.theme:hover{background:var(--stone); color:var(--ink)}
-.theme:focus-visible{outline:2px solid var(--accent-mark); outline-offset:2px}
-.tabs{margin-bottom:var(--s5); overflow-x:auto; overflow-y:hidden; scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs .o-tab{font-size:var(--t-md); white-space:nowrap; min-height:44px}
+/* ── Sustainability Watch on Orbit (3 Dec 2026). App rules only: tokens and sw- classes above. ── */
+body{margin:0}
+a{color:var(--ember-text)}
+.sw-hero{min-height:680px}
+.sw-bar .tabs{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-6);align-items:center}
+.sw-bar .tab{background:none;border:0;cursor:pointer;color:var(--starlight);font:500 13px/1.2 var(--font-sans);letter-spacing:.16em;text-transform:uppercase;padding:var(--space-3) 0;min-height:44px;box-shadow:inset 0 -2px transparent;transition:box-shadow var(--duration-quick)}
+.sw-bar .tab:hover{box-shadow:inset 0 -2px var(--starlight-2)}
+.sw-bar .tab[aria-selected="true"]{box-shadow:inset 0 -2px var(--ember)}
+.sw-bar .tab:focus-visible,.theme:focus-visible,.glance button:focus-visible,.elink:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:var(--radius-sm)}
 .tab .short{display:none}
-.tab .n{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); margin-left:var(--s1)}
-.blurb{margin:0 0 var(--s5)}
-.filters{display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; margin-bottom:var(--s6)}
-.filters .o-chip{min-height:36px; padding:0 var(--s3); font-size:var(--t-sm)}
-.filters .o-field{width:auto; min-height:40px; padding:0 var(--s3); font-size:var(--t-sm)}
-.filters input[type=search].o-field{flex:1 1 220px; min-width:0}
-label.tog{font-size:var(--t-sm); color:var(--ink-2); display:inline-flex; gap:var(--s2); align-items:center; min-height:40px; cursor:pointer}
-label.tog input{width:18px; height:18px; accent-color:var(--accent)}
-.day{font-family:var(--serif); font-weight:500; font-size:var(--t-xl); line-height:1.2; margin:var(--s7) 0 var(--s3)}
-.day:first-of-type{margin-top:0}
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:var(--s3)}
-.card{background:var(--paper); border-radius:var(--r-lg); padding:var(--s4) var(--s5); display:flex; flex-direction:column}
-.card .top{display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; margin-bottom:var(--s2)}
-.badge{font-size:var(--t-xs)}
-.b-proposed{background:var(--warn-tint); color:var(--ink)}
-.b-in_force{background:var(--ok-tint)}
-.b-case{background:color-mix(in oklab,var(--sea),var(--paper) 84%)}
-.where{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-2)}
-.prio{font-size:var(--t-xs); color:var(--accent-deep); margin-left:auto; white-space:nowrap}
-.card h3{font-family:var(--serif); font-weight:500; font-size:1.375rem; line-height:1.2; margin:0 0 var(--s2)}
-.card ul{margin:0 0 var(--s3); padding-left:1.1em; color:var(--ink-2); font-size:var(--t-sm); line-height:1.6}
-.card li{margin:var(--s1) 0}
-.card .foot{margin-top:auto; display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3); align-items:baseline; font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3)}
-.card .foot a{margin-left:auto; font-family:var(--type); font-size:var(--t-sm); text-decoration:none}
-.card .foot a:hover{text-decoration:underline; text-underline-offset:4px}
-.tbl-wrap{overflow-x:auto}
-table{border-collapse:separate; border-spacing:0 3px; width:100%; font-size:var(--t-sm); min-width:900px}
-th,td{text-align:left; vertical-align:top; padding:var(--s3)}
-td{background:var(--paper); line-height:1.55}
-td:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)} td:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
-th{font-family:var(--mono); font-size:var(--t-xs); font-weight:400; color:var(--ink-2); background:var(--ground); position:sticky; top:0;
-  cursor:pointer; white-space:nowrap; user-select:none}
-th:hover,th[aria-sort]{color:var(--ink)}
-th[aria-sort]::after{content:" ↓"; color:var(--accent-deep)}
-th[aria-sort="ascending"]::after{content:" ↑"}
-th:nth-child(1){width:15%} th:nth-child(2),th:nth-child(3){width:10%} th:nth-child(6){width:17%} th:nth-child(7){width:10%}
-td .org{font-family:var(--serif); font-size:1.125rem; font-weight:500; line-height:1.2}
-td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); margin-top:var(--s1)}
-.dots{letter-spacing:2px; color:var(--accent-deep); white-space:nowrap}
-.dots .off{color:var(--stone-2)}
-.cards-m{display:none}
-.cards-m .card ul{list-style:none; padding-left:0}
-.empty{color:var(--ink-3); padding:var(--s6) 0}
-/* ── At a glance, follow, share, deep links (5 Nov 2026) ── */
-.glance{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s3); margin:0 0 var(--s5)}
-.glance button{display:flex; flex-direction:column; align-items:flex-start; gap:var(--s1); min-height:96px; padding:var(--s4); border:0; border-radius:var(--r-lg);
-  background:var(--paper); color:var(--ink); font:inherit; text-align:left; cursor:pointer; transition:background .15s}
-.glance button:hover{background:var(--stone)}
-.glance button[aria-pressed="true"]{background:var(--accent-tint)}
-.glance button:disabled{cursor:default; opacity:.6}
-.glance button:disabled:hover{background:var(--paper)}
-.glance .o-stat__n{font-size:var(--t-2xl)}
-.glance button[aria-pressed="true"] .o-stat__n{color:var(--accent-deep)}
-.card .fresh{font-size:var(--t-xs)}
-.card.is-target{box-shadow:inset 0 0 0 1.5px var(--accent-mark)}
-.acts{display:flex; flex-wrap:wrap; align-items:center; gap:0 var(--s4); margin-top:var(--s2)}
-.act{display:inline-flex; align-items:center; gap:var(--s1); min-height:44px; padding:0; border:0; background:none; color:var(--ink-2);
-  font:inherit; font-size:var(--t-sm); cursor:pointer; text-decoration:none}
+.tab .n{font-variant-numeric:tabular-nums;color:var(--starlight-2);margin-left:var(--space-1);letter-spacing:0}
+.barright{display:flex;align-items:center;gap:var(--space-6);flex-wrap:wrap}
+.theme{flex:none;width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid rgba(185,191,204,.35);border-radius:var(--radius-pill);background:none;color:var(--starlight);cursor:pointer;font-size:20px}
+.theme:hover{border-color:var(--starlight-2)}
+.dateline{margin:0 0 var(--space-4);font:400 14px/1.4 var(--font-sans);color:var(--starlight-2)}
+/* the glance figures double as filters */
+.glance{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-8);margin:0;padding:0}
+.glance button{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);min-height:44px;padding:var(--space-2) var(--space-3);margin:calc(var(--space-2) * -1) calc(var(--space-3) * -1);border:0;border-radius:var(--radius-md);background:none;color:var(--starlight);text-align:left;cursor:pointer;transition:background var(--duration-quick)}
+.glance button:hover{background:var(--night-raised)}
+.glance button[aria-pressed="true"]{background:var(--night-raised);box-shadow:inset 0 -2px var(--ember)}
+.glance b{font:400 40px/1 var(--font-serif);font-variant-numeric:tabular-nums}
+.glance span{font:400 14px/1.4 var(--font-sans);color:var(--starlight-2)}
+.herolinks{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-6);margin-top:var(--space-8)}
+.elink{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;color:var(--starlight-2);font:400 15px var(--font-sans);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(185,191,204,.4)}
+.elink:hover{color:var(--starlight);text-decoration-color:var(--starlight)}
+.elink i{font-size:18px}
+/* list band */
+.band{padding-block:var(--space-12) var(--space-16)}
+.blurb{margin:0 0 var(--space-6);font:400 19px/1.45 var(--font-serif);color:var(--ink-2);max-width:62ch}
+.sw-filters .sw-input[type=search]{flex:1 1 240px}
+.sw-filters .sw-btn{margin-left:auto}
+.day{margin:var(--space-12) 0 var(--space-2);font:400 32px/1.15 var(--font-serif);color:var(--ink)}
+.day:first-child{margin-top:var(--space-4)}
+.day em{font-style:italic}
+.sw-item ul{margin:0 0 var(--space-3);padding-left:1.1em;color:var(--ink-2);max-width:72ch}
+.sw-item li{margin:var(--space-1) 0}
+.sw-item.is-target{box-shadow:inset 3px 0 0 var(--ember);padding-left:var(--space-4)}
+.sw-item[id]{scroll-margin-top:var(--space-16)}
+.fresh{font:500 12px/1 var(--font-sans);letter-spacing:.04em;color:var(--ember-text)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-5);margin-top:var(--space-1)}
+.act{display:inline-flex;align-items:center;gap:var(--space-1);min-height:44px;padding:0;border:0;background:none;color:var(--ink-2);font:400 14px var(--font-sans);cursor:pointer;text-decoration:none}
 .act i{font-size:18px}
 .act:hover{color:var(--ink)}
-.act[aria-pressed="true"]{color:var(--accent-deep)}
-.acts .src{margin-left:auto; color:var(--accent-deep)}
-.acts .src:hover{color:var(--accent-deep); text-decoration:underline; text-underline-offset:4px}
-@media (max-width:720px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))} .glance button{min-height:84px}}
-/* ── Link out to Earth Live (3 Dec 2026). A link, not a frame: that site refuses to be embedded ── */
-.elink{display:flex; align-items:center; gap:var(--s3); min-height:44px; padding:var(--s3) var(--s4); margin:0 0 var(--s5);
-  border-radius:var(--r-lg); background:var(--paper); color:var(--ink); text-decoration:none}
-.elink:hover{background:var(--stone); color:var(--ink)}
-.elink:focus-visible{outline:2px solid var(--accent-mark); outline-offset:2px}
-.elink i{flex:none; font-size:24px; color:var(--ink-2)}
-.elink__main{flex:1; min-width:0}
-.elink__title{display:block; color:var(--accent-deep)}
-.elink__sub{display:block; font-size:var(--t-sm); color:var(--ink-2)}
-.note{margin-top:var(--s7); line-height:1.7; max-width:72ch}
+.act:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius-sm)}
+.act[aria-pressed="true"]{color:var(--ember-text)}
+.acts .src{margin-left:auto;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
+.acts .src:hover{text-decoration-color:var(--ink)}
+.empty{padding:var(--space-12) 0;color:var(--ink-2);font:400 19px/1.45 var(--font-serif)}
+/* carbon table */
+.sw-table{min-width:900px}
+.sw-table th{cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface-000)}
+.sw-table th:hover,.sw-table th[aria-sort]{color:var(--ink)}
+.sw-table th[aria-sort]::after{content:" ↓";color:var(--ember-text)}
+.sw-table th[aria-sort="ascending"]::after{content:" ↑"}
+.sw-table th:nth-child(1){width:15%}.sw-table th:nth-child(2),.sw-table th:nth-child(3){width:10%}.sw-table th:nth-child(6){width:17%}.sw-table th:nth-child(7){width:10%}
+.org{font:500 19px/1.2 var(--font-serif)}
+.small{font:400 13px/1.4 var(--font-sans);color:var(--ink-2);margin-top:var(--space-1)}
+.dots{letter-spacing:2px;color:var(--ember-text);white-space:nowrap}
+.dots .off{color:var(--line)}
+.cards-m{display:none}
+.cards-m .sw-item ul{list-style:none;padding-left:0}
+.note{margin-top:var(--space-12)}
 @media (max-width:720px){
-  .wrap{padding:var(--s5) var(--s4) var(--s8)}
-  .sw-title{font-size:var(--t-2xl)}
-  .tab .long{display:none} .tab .short{display:inline}
-  .grid{grid-template-columns:1fr}
+  .sw-bar .tabs{display:flex}
+  .tab .long{display:none}.tab .short{display:inline}
+  .barright{width:100%}
+  .sw-bar .sw-mark{padding-right:52px}
+  .theme{position:absolute;top:var(--space-3);right:var(--space-4)}
+  .sw-sun{opacity:.75}
+  .sw-hero{min-height:720px}
+  .glance{gap:var(--space-3) var(--space-6)}
+  .glance b{font-size:34px}
+  .band{padding-block:var(--space-8) var(--space-12)}
+  .day{font-size:26px}
+  .sw-filters .sw-btn{margin-left:0}
   .tbl-wrap{display:none}
-  .cards-m{display:grid; gap:var(--s3)}
+  .cards-m{display:block}
+  .acts .src{margin-left:0}
 }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="o-dateline" id="updated">Loading…</div>
-      <h1 class="sw-title">Sustainability <em>Watch</em></h1>
+<body class="sw-page">
+<section class="sw-hero" aria-label="Introduction">
+  <canvas class="sw-stars" aria-hidden="true"></canvas>
+  <div class="sw-sun" aria-hidden="true"></div>
+  <div class="sw-earth" aria-hidden="true"></div>
+  <header class="sw-bar">
+    <p class="sw-mark">Sustainability Watch</p>
+    <div class="barright">
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" data-tab="reg" role="tab" aria-selected="true"><span class="long">Regulatory landscape</span><span class="short">Regulation</span><span class="n" id="n-reg"></span></button>
+        <button class="tab" data-tab="carbon" role="tab" aria-selected="false"><span class="long">Carbon reduction pathways</span><span class="short">Carbon pathways</span><span class="n" id="n-carbon"></span></button>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Light or dark" title="Light or dark"><i class="ph-light ph-circle-half" aria-hidden="true"></i></button>
     </div>
-    <button class="theme" id="theme" type="button" aria-label="Light or dark" title="Light or dark"><i class="ph-light ph-circle-half" aria-hidden="true"></i></button>
   </header>
-
-  <nav class="tabs o-tabs" role="tablist">
-    <button class="tab o-tab" data-tab="reg" role="tab" aria-selected="true"><span class="long">Regulatory landscape</span><span class="short">Regulation</span><span class="n" id="n-reg"></span></button>
-    <button class="tab o-tab" data-tab="carbon" role="tab" aria-selected="false"><span class="long">Carbon reduction pathways</span><span class="short">Carbon pathways</span><span class="n" id="n-carbon"></span></button>
-  </nav>
-
-  <a class="elink" href="https://earth-live.app/" target="_blank" rel="noopener noreferrer">
-    <i class="ph-light ph-globe-hemisphere-west" aria-hidden="true"></i>
-    <span class="elink__main"><span class="elink__title">Open Earth Live</span><span class="elink__sub">A live globe of earthquakes and natural disasters. Independent site, opens in a new tab.</span></span>
-    <i class="ph-light ph-arrow-square-out" aria-hidden="true"></i>
-  </a>
-
-  <section id="reg">
-    <p class="blurb o-lede">Environmental and sustainability law as it develops worldwide: what is proposed, what has come into force, and the cases and judgments. Updated every Monday. Offshore and financial-services items are marked priority.</p>
+  <div class="sw-hero-copy">
+    <p class="dateline" id="updated">Loading…</p>
+    <h1 class="sw-display">Environmental and sustainability law as it develops worldwide</h1>
+    <p class="sw-lede">What is proposed, what has come into force, and the cases and judgments. Updated every Monday. Offshore and financial-services items are marked priority.</p>
     <div class="glance" id="glance" aria-label="At a glance">
-      <button type="button" data-g="fresh" aria-pressed="false"><span class="o-stat__n" id="g-fresh">0</span><span class="o-stat__l" id="g-fresh-l">New in the latest update</span></button>
-      <button type="button" data-g="prio" aria-pressed="false"><span class="o-stat__n" id="g-prio">0</span><span class="o-stat__l">Priority items</span></button>
-      <button type="button" data-g="ahead" aria-pressed="false"><span class="o-stat__n" id="g-ahead">0</span><span class="o-stat__l">Dates still ahead</span></button>
-      <button type="button" data-g="follow" aria-pressed="false"><span class="o-stat__n" id="g-follow">0</span><span class="o-stat__l">Following</span></button>
+      <button type="button" data-g="fresh" aria-pressed="false"><b id="g-fresh">0</b><span id="g-fresh-l">New in the latest update</span></button>
+      <button type="button" data-g="prio" aria-pressed="false"><b id="g-prio">0</b><span>Priority items</span></button>
+      <button type="button" data-g="ahead" aria-pressed="false"><b id="g-ahead">0</b><span>Dates still ahead</span></button>
+      <button type="button" data-g="follow" aria-pressed="false"><b id="g-follow">0</b><span>Following</span></button>
     </div>
-    <div class="filters">
-      <button class="chip o-chip is-on" data-status="" aria-pressed="true">All</button>
-      <button class="chip o-chip" data-status="proposed" aria-pressed="false">Proposed</button>
-      <button class="chip o-chip" data-status="in_force" aria-pressed="false">In force</button>
-      <button class="chip o-chip" data-status="case" aria-pressed="false">Cases &amp; judgments</button>
-      <select class="o-field" id="f-region" aria-label="Region"><option value="">All regions</option></select>
-      <select class="o-field" id="f-topic" aria-label="Topic"><option value="">All topics</option></select>
-      <label class="tog"><input type="checkbox" id="f-prio"> Priority only</label>
-      <input class="o-field" type="search" id="f-q" placeholder="Search headlines and detail" aria-label="Search">
-      <button class="o-btn o-btn--sm" id="reg-csv" type="button"><i class="ph-light ph-download-simple" aria-hidden="true"></i>Download CSV</button>
+    <div class="herolinks">
+      <a class="sw-btn sw-btn--primary" href="#list">This week's briefing</a>
+      <a class="elink" href="https://earth-live.app/" target="_blank" rel="noopener noreferrer"><i class="ph-light ph-globe-hemisphere-west" aria-hidden="true"></i>Open Earth Live, a live globe of earthquakes and disasters</a>
+    </div>
+  </div>
+</section>
+
+<main class="sw-wrap band" id="list">
+  <section id="reg">
+    <div class="sw-tabs" role="tablist" aria-label="Status">
+      <button class="sw-tab" data-status="" role="tab" aria-selected="true">All</button>
+      <button class="sw-tab" data-status="proposed" role="tab" aria-selected="false">Proposed</button>
+      <button class="sw-tab" data-status="in_force" role="tab" aria-selected="false">In force</button>
+      <button class="sw-tab" data-status="case" role="tab" aria-selected="false">Cases &amp; judgments</button>
+    </div>
+    <div class="sw-filters">
+      <label class="sw-field">Region<select class="sw-select" id="f-region"><option value="">All regions</option></select></label>
+      <label class="sw-field">Topic<select class="sw-select" id="f-topic"><option value="">All topics</option></select></label>
+      <label class="sw-field">Search<input class="sw-input" type="search" id="f-q" placeholder="Headlines and detail"></label>
+      <label class="sw-toggle"><input type="checkbox" role="switch" id="f-prio"> Priority only</label>
+      <button class="sw-btn sw-btn--secondary" id="reg-csv" type="button"><i class="ph-light ph-download-simple" aria-hidden="true"></i>Download CSV</button>
     </div>
     <div id="reg-list"></div>
   </section>
 
   <section id="carbon" hidden>
-    <p class="blurb o-lede">Documented examples of professional services firms cutting their own emissions: who, where, when, what they did and how. Ranked by impact; return on investment is shown where the firm disclosed it. New case studies are added on the 1st of each month.</p>
-    <div class="filters">
-      <select class="o-field" id="c-sector" aria-label="Sector"><option value="">All sectors</option></select>
-      <input class="o-field" type="search" id="c-q" placeholder="Search organisations and actions" aria-label="Search">
-      <button class="o-btn o-btn--sm" id="csv" type="button"><i class="ph-light ph-download-simple" aria-hidden="true"></i>Download CSV</button>
+    <p class="blurb">Documented examples of professional services firms cutting their own emissions: who, where, when, what they did and how. Ranked by impact; return on investment is shown where the firm disclosed it. New case studies arrive with the first Monday update of each month.</p>
+    <div class="sw-filters">
+      <label class="sw-field">Sector<select class="sw-select" id="c-sector"><option value="">All sectors</option></select></label>
+      <label class="sw-field">Search<input class="sw-input" type="search" id="c-q" placeholder="Organisations and actions"></label>
+      <button class="sw-btn sw-btn--secondary" id="csv" type="button"><i class="ph-light ph-download-simple" aria-hidden="true"></i>Download CSV</button>
     </div>
-    <div class="tbl-wrap"><table>
+    <div class="sw-table-wrap tbl-wrap"><table class="sw-table">
       <thead><tr>
         <th data-k="organisation">Who</th>
         <th data-k="location">Where</th>
@@ -567,13 +355,60 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
     <div class="cards-m" id="c-cards"></div>
   </section>
 
-  <p class="note o-meta">Summaries are AI-assisted from public sources and may contain errors. Always check the linked source before relying on an item. This is not legal advice.<br>Impact scores (1–5) are an editorial estimate of scale and strength of evidence, not a published rating.</p>
-</div>
+  <p class="note sw-fine">Summaries are AI-assisted from public sources and may contain errors. Always check the linked source before relying on an item. This is not legal advice.<br>Impact scores (1–5) are an editorial estimate of scale and strength of evidence, not a published rating.</p>
+</main>
 
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+<script>
+/* sw-earth.js v1.0 — the turning night-side Earth for the Sustainability Watch hero.
+   Needs globe.gl 2.46.2 (UMD, window.Globe) loaded first:
+   https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js
+   Usage: swEarth(document.querySelector('.sw-hero'), {texture: 'earth-night.jpg'}) */
+(function () {
+  function stars(cv) {
+    var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = r.width * d; cv.height = r.height * d;
+    var c = cv.getContext('2d'), s = 7;
+    function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+    c.clearRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < r.width * r.height / 1800; i++) {
+      c.fillStyle = 'rgba(255,255,255,' + (0.25 + rnd() * 0.6) + ')';
+      c.beginPath(); c.arc(rnd() * cv.width, rnd() * cv.height, (rnd() < 0.06 ? 1.6 : 0.8) * d, 0, 7); c.fill();
+    }
+  }
+  window.swEarth = function (hero, opts) {
+    opts = opts || {};
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var el = hero.querySelector('.sw-earth'), sun = hero.querySelector('.sw-sun'), cv = hero.querySelector('.sw-stars');
+    if (!el || typeof window.Globe !== 'function') return null;   /* no WebGL or no library: the night ground and stars still read */
+    var g = window.Globe({ animateIn: false })(el)
+      .backgroundColor('rgba(0,0,0,0)')
+      .globeImageUrl(opts.texture || 'earth-night.jpg')
+      .showAtmosphere(true).atmosphereColor('#6fa8ff').atmosphereAltitude(0.12);
+    try { g.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); } catch (e) {}
+    var c = g.controls();
+    c.enableZoom = false; c.enableRotate = false; c.enablePan = false;
+    c.autoRotate = !still; c.autoRotateSpeed = 0.25;           /* one slow turn: the page's only motion */
+    function fit() {
+      var W = hero.clientWidth, H = hero.clientHeight, S = Math.max(W * 2.2, 1300);
+      var limb = H * (W < 600 ? 0.30 : 0.40);                    /* where the horizon crosses the hero */
+      el.style.width = S + 'px'; el.style.height = S + 'px';
+      el.style.left = (W - S) / 2 + 'px'; el.style.top = (limb - S * 0.969) + 'px';
+      g.width(S).height(S).pointOfView({ lat: 58, lng: -10, altitude: 1.5 }, 0);
+      if (sun) { sun.style.left = (W * 0.62 - 170) + 'px'; sun.style.top = (limb - 150) + 'px'; }
+      if (cv) stars(cv);
+    }
+    new ResizeObserver(fit).observe(hero); fit();
+    return g;
+  };
+})();
+
+try { swEarth(document.querySelector(".sw-hero"), { texture: "earth-night.jpg" }); } catch (e) {}
+</script>
 <script>
 (() => {
   const FEED = "https://uftlxeahciewiitclkbu.functions.supabase.co/sustainability-watch/";
-  const STATUS = { proposed: "Proposed", in_force: "In force", case: "Case / judgment" };
+  const STATUS = { proposed: "Proposed", in_force: "In force", case: "Case or judgment" };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "#";
@@ -597,6 +432,7 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
   const showTab = (t) => {
     document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     $("#reg").hidden = t !== "reg"; $("#carbon").hidden = t !== "carbon";
+    $("#glance").hidden = t !== "reg";
     store.set("tab", t);
   };
   document.querySelectorAll(".tab").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
@@ -656,15 +492,16 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
 
   const card = (r) => {
     const on = follows.has(r.id);
-    return `<article class="card" id="item-${esc(r.id)}">
-      <div class="top"><span class="badge o-chip b-${esc(r.status)}">${esc(STATUS[r.status] || r.status)}</span>
-        ${isFresh(r) ? '<span class="fresh o-chip is-on">New</span>' : ""}
-        <span class="where">${esc(r.jurisdiction)}</span>
-        ${r.relevance === 1 ? '<span class="prio">Priority</span>' : ""}</div>
-      <h3>${esc(r.headline)}</h3>
+    const sc = r.status === "in_force" ? " sw-status--in-force" : r.status === "case" ? " sw-status--case" : "";
+    return `<article class="sw-item" id="item-${esc(r.id)}">
+      <div class="sw-meta"><span class="sw-status${sc}">${esc(STATUS[r.status] || r.status)}</span>
+        <span>${esc(r.jurisdiction)}</span>
+        ${r.event_date ? `<span class="sw-when" title="${isAhead(r) ? "Date still ahead" : "Date"}">${isAhead(r) ? "Due " : ""}${esc(fmtDate(r.event_date))}</span>` : ""}
+        ${r.relevance === 1 ? '<span class="sw-prio">Priority</span>' : ""}
+        ${isFresh(r) ? '<span class="fresh">New</span>' : ""}</div>
+      <h3><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.headline)}</a></h3>
       <ul>${(r.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      <div class="foot">${r.event_date ? `<span title="${isAhead(r) ? "Date still ahead" : "Date"}">${isAhead(r) ? "Due " : ""}${esc(fmtDate(r.event_date))}</span>` : ""}
-        ${(r.topics || []).length ? `<span>${esc(r.topics.join(" · "))}</span>` : ""}</div>
+      <div class="sw-meta">${(r.topics || []).length ? `<span>${esc(r.topics.join(" · "))}</span>` : ""}</div>
       <div class="acts">
         <button class="act" type="button" data-act="follow" data-id="${esc(r.id)}" aria-pressed="${on}"><i class="ph-light ph-bookmark-simple" aria-hidden="true"></i>${on ? "Following" : "Follow"}</button>
         <button class="act" type="button" data-act="email" data-id="${esc(r.id)}"><i class="ph-light ph-envelope-simple" aria-hidden="true"></i>Email</button>
@@ -690,13 +527,13 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
     if (f.ahead) {
       // Dates still ahead: one list, soonest first.
       rows.sort((a, b) => a.event_date.localeCompare(b.event_date));
-      html = `<div class="day">Dates still <em>ahead</em>, soonest first</div><div class="grid">${rows.map(card).join("")}</div>`;
+      html = `<h2 class="day">Dates still <em>ahead</em>, soonest first</h2><div class="sw-items">${rows.map(card).join("")}</div>`;
     } else {
       const byDay = new Map();
       for (const r of rows) { if (!byDay.has(r.found_on)) byDay.set(r.found_on, []); byDay.get(r.found_on).push(r); }
       for (const [day, items] of byDay) {
         items.sort((a, b) => a.relevance - b.relevance);
-        html += `<div class="day">${esc(fmtDay(day))}</div><div class="grid">${items.map(card).join("")}</div>`;
+        html += `<h2 class="day">${esc(fmtDay(day))}</h2><div class="sw-items">${items.map(card).join("")}</div>`;
       }
     }
     $("#reg-list").innerHTML = html;
@@ -742,7 +579,7 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
     showTab("reg");
     Object.assign(f, { status: "", region: "", topic: "", prio: false, q: "", fresh: false, ahead: false, follow: false });
     $("#f-region").value = $("#f-topic").value = $("#f-q").value = ""; $("#f-prio").checked = false;
-    document.querySelectorAll("[data-status]").forEach((x) => { const on = x.dataset.status === ""; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+    document.querySelectorAll("[data-status]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.status === "")));
     renderReg();
     const el = document.getElementById("item-" + m[1]);
     if (el) { el.classList.add("is-target"); el.scrollIntoView({ block: "center" }); }
@@ -781,18 +618,18 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
       <td>${esc(r.action)}</td><td>${esc(r.method)}</td>
       <td>${dots(r.impact_score)}<div>${esc(r.impact)}</div></td>
       <td>${esc(r.roi)}</td></tr>`).join("");
-    $("#c-cards").innerHTML = rows.map((r) => `<article class="card">
-      <div class="top"><span class="where">${esc(r.sector)} · ${esc(r.location)} · ${esc(r.period)}</span><span class="prio">${dots(r.impact_score)}</span></div>
+    $("#c-cards").innerHTML = rows.map((r) => `<article class="sw-item">
+      <div class="sw-meta"><span>${esc(r.sector)} · ${esc(r.location)} · ${esc(r.period)}</span>${dots(r.impact_score)}</div>
       <h3>${esc(r.organisation)}</h3>
       <ul><li><b>What:</b> ${esc(r.action)}</li><li><b>How:</b> ${esc(r.method)}</li>
       <li><b>Impact:</b> ${esc(r.impact)}</li><li><b>ROI:</b> ${esc(r.roi)}</li></ul>
-      <div class="foot">${src(r)}</div></article>`).join("");
+      <div class="sw-meta">${src(r)}</div></article>`).join("");
   }
 
   // Filters
   document.querySelectorAll("[data-status]").forEach((b) => b.onclick = () => {
     f.status = b.dataset.status;
-    document.querySelectorAll("[data-status]").forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    document.querySelectorAll("[data-status]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     renderReg();
   });
   $("#f-region").onchange = (e) => { f.region = e.target.value; renderReg(); };
