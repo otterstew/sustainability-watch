@@ -482,6 +482,15 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
 .acts .src{margin-left:auto; color:var(--accent-deep)}
 .acts .src:hover{color:var(--accent-deep); text-decoration:underline; text-underline-offset:4px}
 @media (max-width:720px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))} .glance button{min-height:84px}}
+/* ── Link out to Earth Live (3 Dec 2026). A link, not a frame: that site refuses to be embedded ── */
+.elink{display:flex; align-items:center; gap:var(--s3); min-height:44px; padding:var(--s3) var(--s4); margin:0 0 var(--s5);
+  border-radius:var(--r-lg); background:var(--paper); color:var(--ink); text-decoration:none}
+.elink:hover{background:var(--stone); color:var(--ink)}
+.elink:focus-visible{outline:2px solid var(--accent-mark); outline-offset:2px}
+.elink i{flex:none; font-size:24px; color:var(--ink-2)}
+.elink__main{flex:1; min-width:0}
+.elink__title{display:block; color:var(--accent-deep)}
+.elink__sub{display:block; font-size:var(--t-sm); color:var(--ink-2)}
 .note{margin-top:var(--s7); line-height:1.7; max-width:72ch}
 @media (max-width:720px){
   .wrap{padding:var(--s5) var(--s4) var(--s8)}
@@ -507,6 +516,12 @@ td .small{font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-3); ma
     <button class="tab o-tab" data-tab="reg" role="tab" aria-selected="true"><span class="long">Regulatory landscape</span><span class="short">Regulation</span><span class="n" id="n-reg"></span></button>
     <button class="tab o-tab" data-tab="carbon" role="tab" aria-selected="false"><span class="long">Carbon reduction pathways</span><span class="short">Carbon pathways</span><span class="n" id="n-carbon"></span></button>
   </nav>
+
+  <a class="elink" href="https://earth-live.app/" target="_blank" rel="noopener noreferrer">
+    <i class="ph-light ph-globe-hemisphere-west" aria-hidden="true"></i>
+    <span class="elink__main"><span class="elink__title">Open Earth Live</span><span class="elink__sub">A live globe of earthquakes and natural disasters. Independent site, opens in a new tab.</span></span>
+    <i class="ph-light ph-arrow-square-out" aria-hidden="true"></i>
+  </a>
 
   <section id="reg">
     <p class="blurb o-lede">Environmental and sustainability law as it develops worldwide: what is proposed, what has come into force, and the cases and judgments. Updated every Monday. Offshore and financial-services items are marked priority.</p>
