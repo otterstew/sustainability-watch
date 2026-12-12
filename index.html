@@ -451,7 +451,10 @@ try { swEarth(document.querySelector(".sw-hero"), { texture: "earth-night.jpg" }
 
   // Theme: follows the system unless the viewer picks one.
   const applyTheme = (t) => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
-  applyTheme(store.get("theme"));
+  // A choice made on this page wins; otherwise the owner's colour setting shared across
+  // thewishingstream.com (cookie sg-colours) if there is one; otherwise the system.
+  const shared = (document.cookie.match(/(?:^|;\s*)sg-colours=(light|dark)\b/) || [])[1];
+  applyTheme(store.get("theme") || shared);
   $("#theme").onclick = () => {
     const dark = document.documentElement.dataset.theme
       ? document.documentElement.dataset.theme === "dark"
